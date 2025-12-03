@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINAS.EXE - Campo Minado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="retro-title">MINAS.EXE</h1>
+        <div id="status-message" class="retro-text">Inicializando... Novo Jogo.</div>
+        <div id="minesweeper-grid">
+            </div>
+        <button id="reset-button" onclick="initGame()">NOVO JOGO</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Adiciona um listener para o F2, comum em jogos antigos
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F2') {
+                e.preventDefault(); // Impede o comportamento padrão do navegador
+                initGame();
+            }
+        });
+    </script>
+</body>
+</html>

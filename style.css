@@ -1,0 +1,115 @@
+/* Importação de uma fonte de terminal */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+body {
+    /* Cores de terminal: fundo preto (ou verde escuro) e texto verde neon */
+    font-family: 'VT323', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #000000; /* Fundo preto total */
+    margin: 0;
+    color: #00FF00; /* Texto verde neon padrão */
+}
+
+.container {
+    text-align: center;
+    background: #000000;
+    border: 3px solid #00FF00; /* Borda de monitor antiga */
+    box-shadow: 0 0 10px #00FF00; /* Brilho neon sutil */
+    padding: 20px;
+    /* Remove bordas arredondadas para um visual mais rígido */
+}
+
+/* Efeito de brilho neon no texto */
+.retro-title, .retro-text {
+    text-shadow: 0 0 5px #00FF00;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+#status-message {
+    font-size: 1.3em;
+    height: 30px;
+}
+
+/* --- Grid e Células --- */
+#minesweeper-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 320px; 
+    height: 320px; 
+    border: 2px solid #00FF00;
+    margin: 15px auto;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background-color: #006400; /* Verde escuro para células não clicadas */
+    border: 1px solid #00FF00; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em; /* Aumenta um pouco para ficar legível na fonte retro */
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    text-shadow: 0 0 2px #00FF00; /* Brilho nos ícones */
+}
+
+.cell:hover {
+    background-color: #009900; /* Efeito hover mais claro */
+}
+
+.cell.revealed {
+    background-color: #002200; /* Fundo mais escuro quando revelada */
+    border: 1px solid #00FF00;
+    cursor: default;
+}
+
+/* Cores para os números */
+.cell[data-count="1"] { color: #00FFFF; } /* Ciano */
+.cell[data-count="2"] { color: #FFFF00; } /* Amarelo */
+.cell[data-count="3"] { color: #FF00FF; } /* Magenta */
+.cell[data-count="4"] { color: #8A2BE2; } /* Azul violeta */
+.cell[data-count="5"] { color: #FF4500; } /* Laranja */
+.cell[data-count="6"] { color: #ADFF2F; } /* Verde amarelado */
+.cell[data-count="7"] { color: #FFD700; } /* Dourado */
+.cell[data-count="8"] { color: #FFFFFF; } /* Branco */
+
+
+.cell.bomb {
+    background-color: #8B0000; /* Vermelho escuro */
+    color: #FF0000; /* Bomba em vermelho vibrante */
+    /* Adiciona um pulso sutil de Game Over */
+    animation: bomb-flash-retro 0.5s infinite alternate;
+}
+
+@keyframes bomb-flash-retro {
+    0% { box-shadow: 0 0 10px #FF0000; }
+    100% { box-shadow: none; }
+}
+
+/* --- Botão de Reset (Comando) --- */
+#reset-button {
+    font-family: 'VT323', monospace;
+    font-size: 1.5em;
+    padding: 8px 15px;
+    background-color: #000000;
+    color: #00FF00;
+    border: 2px solid #00FF00;
+    cursor: pointer;
+    margin-top: 20px;
+    text-shadow: 0 0 5px #00FF00;
+    transition: background-color 0.1s;
+}
+
+#reset-button:hover {
+    background-color: #003300; /* Efeito de seleção de terminal */
+}
